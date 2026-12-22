@@ -129,11 +129,11 @@ export default function Diary({signIn,signOut}:{signIn:string,signOut:string}){
  function backup(){
   const out=entries.map(x=>[x.day,moods[x.mood],x.weather?weathers[x.weather]:"",x.fav?"★":"",x.title].filter(Boolean).join("  ")+"\n\n"+x.body).join("\n\n——————\n\n");
   const url=URL.createObjectURL(new Blob(["\uFEFF",out],{type:"text/plain;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download="拾日日记-"+today+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+  const a=document.createElement("a");a.href=url;a.download="日记-"+today+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
  }
  const filtered=entries.filter(e=>(mode!==2||e.fav)&&[e.day,e.title,e.body,moods[e.mood],e.weather?weathers[e.weather]:""].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
  return <div className={"site"+(dark?" dark":"")+(focus?" focus":"")} onClick={()=>weather&&setWeather(false)}>
- <header><div className="wrap bar"><button className="brand" onClick={()=>go(0,today)}><img src="/favicon.svg" alt=""/>拾日</button>
+ <header><div className="wrap bar"><button className="brand" onClick={()=>go(0,today)}><img src="/favicon.svg" alt=""/>日记</button>
  <nav>{["写日记","日记本","收藏"].map((label,i)=>{const Icon=[Feather,BookOpen,Star][i];return <button key={label} className={mode===i?"active":""} onClick={()=>go(i)}><Icon/>{label}</button>})}</nav>
  <div className="tools right">{guest&&!ready&&<a className="login" href={signIn} target="_top">登录</a>}<button title="搜索日记" aria-label="搜索日记" onClick={()=>go(1,undefined,true)}><Search/></button>
  <button title={dark?"浅色模式":"深色模式"} aria-label={dark?"浅色模式":"深色模式"} onClick={()=>{setDark(!dark);try{localStorage.setItem("shiri-theme",dark?"light":"dark")}catch{}}}>{dark?<Sun/>:<Moon/>}</button>
@@ -170,7 +170,7 @@ export default function Diary({signIn,signOut}:{signIn:string,signOut:string}){
  </main>
  <dialog ref={dialog} onCancel={()=>setModal("")}><div className="dialogHead"><strong>{modal}</strong><button aria-label="关闭" onClick={()=>setModal("")}><X/></button></div>
  {modal==="删除日记"?<><p>确定删除 {day} 的日记吗？删除后无法恢复。</p><div className="actions"><button onClick={()=>setModal("")}>取消</button><button className="solid danger" onClick={()=>{setModal("");save(true,true)}}>确认删除</button></div></>:<>
- {guest?<><h3><LockKeyhole/>访客日记</h3><p>日记保存在当前浏览器。共用此浏览器的人也能查看，清除网站数据会丢失记录。登录后会打开独立的云端日记本，本机日记不会自动上传。退出登录即可再次查看。</p><a className="login" target="_top" href={signIn}>使用 ChatGPT 登录</a></>:ready?<><h3><LockKeyhole/>私人日记</h3><p>日记按登录账号保存在云端。用同一账号打开这个网址，即可查看已保存的日记。每天一篇，停笔片刻后自动保存。</p><a className="login" target="_top" href={signOut}>退出登录</a></>:null}
+ {guest?<><h3><LockKeyhole/>访客日记</h3><p>日记保存在当前浏览器。共用此浏览器的人也能查看，清除网站数据会丢失记录。登录后会打开独立的云端日记本，本机日记不会自动上传。退出登录即可再次查看。</p><a className="login" target="_top" href={signIn}>使用 ChatGPT 登录</a></>:ready?<><h3><LockKeyhole/>云端日记</h3><p>日记按登录账号保存在云端。用同一账号打开这个网址，即可查看已保存的日记。每天一篇，停笔片刻后自动保存。</p><a className="login" target="_top" href={signOut}>退出登录</a></>:null}
  <h3><Download/>导出备份</h3><p>导出本次已载入的 {entries.length} 篇日记。下载的文本文件没有加密，请妥善保管。</p>
  <button className="solid" disabled={dirty||!ready||!entries.length} onClick={backup}>导出日记 (.txt)</button>{dirty&&<p>请先保存当前日记。</p>}</>}
  </dialog>

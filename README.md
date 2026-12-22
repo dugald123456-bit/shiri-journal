@@ -1,10 +1,10 @@
-# shiri-journal
+# 日记
 
-**拾日 · 私人日记** 是一款中文日记应用。每天可以写一篇日记，记录心情和天气，也可以按日期回看、搜索、收藏，或导出为文本文件。
+一款支持访客使用和登录后云端同步的中文日记应用。每天可以写一篇日记，记录心情和天气，也可以按日期回看、搜索、收藏，或导出为文本文件。
 
-[打开拾日](https://shiri-journal-7q2m.workspace-721074.chatgpt.site)
+[打开日记](https://shiri-journal-7q2m.workspace-721074.chatgpt.site)
 
-![拾日的湖畔风景插画](public/lake.webp)
+![湖畔风景插画](public/lake.webp)
 
 ## 日记保存在哪里
 
