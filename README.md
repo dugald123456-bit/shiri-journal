@@ -2,7 +2,9 @@
 
 一款支持访客使用和登录后云端同步的中文日记应用。每天可以写一篇日记，记录心情和天气，也可以按日期回看、搜索、收藏，或导出为文本文件。
 
-[打开日记](https://shiri-journal-7q2m.workspace-721074.chatgpt.site)
+[打开本机版](https://saffron-spruce-reef.pagey.site/) · [打开原版（支持登录）](https://shiri-journal-7q2m.workspace-721074.chatgpt.site)
+
+本机版无需登录，图片与脚本随页面一起加载，不请求原站的云端接口。日记只保存在当前浏览器，与原版分开。换手机、换浏览器或清除网站数据之前请先导出备份。
 
 ![湖畔风景插画](public/lake.webp)
 
@@ -24,6 +26,17 @@ npm run dev
 ```
 
 在浏览器中打开终端显示的本地地址，即可使用访客模式。运行 `npm run build` 可以构建生产版本。
+
+## 构建独立本机版
+
+完成上面的依赖安装后，在项目根目录运行以下命令。生成的 `dist/index.html` 可单独部署到支持 HTTPS 的静态站点。请勿将此文件与原版的服务端构建混合部署。
+
+```sh
+npm install --no-save --package-lock=false esbuild@0.27.3
+node scripts/build-local.mjs
+```
+
+本机版构建脚本会从当前编辑器中移除账号和云端读写逻辑。更新编辑器后，请重新检查本机版的保存、刷新、备份和网络请求。请勿将认领链接或任何日记内容提交到仓库。
 
 ## 项目结构
 
